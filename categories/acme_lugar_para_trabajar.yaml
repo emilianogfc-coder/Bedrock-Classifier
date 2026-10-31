@@ -1,0 +1,106 @@
+survey_type: acme_lugar_para_trabajar
+version: 1
+description: >
+  Employee work-climate survey. Employees rate how likely they are to recommend
+  the company as a place to work (NPS 0-10) and leave an optional comment.
+language: Mexican Spanish (informal; may include slang, typos, abbreviations, no accents)
+ 
+# Survey-specific instructions, added to the general system prompt.
+instructions:
+  - Classify the main complaint or area of improvement the employee describes.
+  - Disregard praise and positive remarks; use them only as context.
+    For example, "mi jefe es buena onda pero el sueldo no alcanza" is COMPENSACION.
+  - Watch for negation and sarcasm. "El ambiente no es bueno" is a complaint
+    even though it contains a positive word.
+  - If several complaints appear, choose the one the employee emphasizes most.
+    If they are equally emphasized, choose the first one mentioned.
+  - Use SIN_AREA_DE_MEJORA only when the comment contains no complaint at all.
+ 
+categories:
+  - code: COMPENSACION
+    name: Compensation and benefits
+    definition: Salary, raises, bonuses, benefits and pay fairness.
+    includes: Pay compared to the market or to coworkers, removed or insufficient benefits.
+    excludes: Unpaid overtime caused by long hours (use BALANCE_VIDA_TRABAJO).
+    examples:
+      - "con lo que pagan aqui no alcanza para vivir en la ciudad"
+      - "el seguro de gastos medicos es muy basico comparado con otros lados"
+ 
+  - code: BALANCE_VIDA_TRABAJO
+    name: Work-life balance
+    definition: The boundary between work and personal life.
+    includes: Long hours, messages outside working hours, remote-work policy, flexibility, vacations.
+    excludes: The amount of work assigned to the team (use CARGA_DE_TRABAJO).
+    examples:
+      - "me piden conectarme aunque este de vacaciones"
+      - "deberian regresar el esquema hibrido, ir diario a la oficina desgasta mucho"
+ 
+  - code: LIDERAZGO
+    name: Leadership and direct management
+    definition: Behavior of the employee's manager or leaders toward people and teams.
+    includes: Feedback, recognition, favoritism, micromanagement, trust, how leaders treat the team.
+    excludes: Company-wide announcements or strategy communication (use COMUNICACION_INTERNA).
+    examples:
+      - "mi coordinador solo aparece para regañar"
+      - "nunca sabes si estas haciendo bien tu trabajo porque nadie te lo dice"
+ 
+  - code: CRECIMIENTO_PROFESIONAL
+    name: Career growth and development
+    definition: Opportunities to grow, be promoted or learn.
+    includes: Promotions, career plans, internal mobility, training quality and availability.
+    excludes: Pay raises without a change of role (use COMPENSACION).
+    examples:
+      - "postule tres veces a vacantes internas y nunca me tomaron en cuenta"
+      - "los cursos son los mismos de hace años"
+ 
+  - code: CARGA_DE_TRABAJO
+    name: Workload and staffing
+    definition: The volume of work relative to the people and time available.
+    includes: Understaffing, unrealistic deadlines, too many parallel projects, peak periods.
+    excludes: Being contacted outside working hours (use BALANCE_VIDA_TRABAJO).
+    examples:
+      - "somos dos personas haciendo lo que antes hacian cinco"
+      - "todo es urgente y todo es para ayer"
+ 
+  - code: AMBIENTE_LABORAL
+    name: Work environment and relationships
+    definition: Relationships between coworkers and the day-to-day atmosphere.
+    includes: Collaboration, respect, internal politics, belonging, conflict between peers or areas.
+    excludes: Conflict caused specifically by a manager's behavior (use LIDERAZGO).
+    examples:
+      - "cada quien se cuida la espalda, no hay trabajo en equipo"
+      - "hay mucha grilla y el que mas se luce es el que sube"
+ 
+  - code: HERRAMIENTAS_Y_PROCESOS
+    name: Tools, systems and processes
+    definition: The equipment, systems and procedures employees need to do their work.
+    includes: Slow or failing systems, outdated equipment, bureaucracy, manual work, access requests.
+    excludes: Workload caused by understaffing (use CARGA_DE_TRABAJO).
+    examples:
+      - "el sistema de autorizaciones tarda dias en aprobar cualquier cosa"
+      - "seguimos haciendo todo en excel a mano"
+ 
+  - code: COMUNICACION_INTERNA
+    name: Internal communication
+    definition: How the organization shares information, strategy and changes.
+    includes: Unclear goals, unannounced changes, rumors, contradictory messages between areas.
+    excludes: Lack of feedback from a direct manager (use LIDERAZGO).
+    examples:
+      - "anunciaron el cambio de oficinas un dia antes"
+      - "no sabemos hacia donde va el area ni cuales son las metas"
+ 
+  - code: SIN_AREA_DE_MEJORA
+    name: No area of improvement
+    definition: The comment is positive or neutral and contains no complaint.
+    examples:
+      - "estoy muy agradecido con la oportunidad"
+      - "todo en orden por ahora"
+ 
+  - code: SIN_CONTENIDO
+    name: No content
+    definition: >
+      The comment is empty or has no meaningful text. Most of these are removed by the
+      filters before classification; the model uses this label only for leftovers.
+    examples:
+      - "xx"
+      - "sin respuesta"

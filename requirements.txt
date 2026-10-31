@@ -1,0 +1,24 @@
+# AWS + data
+boto3
+python-dotenv
+pandas
+pyarrow
+duckdb
+s3fs
+langchain-aws
+
+# Config + validation
+pyyaml
+pydantic
+
+# Text cleaning + progress
+unidecode
+tqdm
+
+# Synthetic data + evaluation
+scikit-learn
+
+# Dev
+ipykernel
+pytest
+ruff

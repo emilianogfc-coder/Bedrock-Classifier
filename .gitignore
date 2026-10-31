@@ -1,0 +1,18 @@
+# Local settings
+.env
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.egg-info
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter / SageMaker
+.ipynb_checkpoints/
+
+# Data
+data/
+*.csv
+*.parquet
