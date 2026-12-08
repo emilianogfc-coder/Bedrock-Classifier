@@ -1,5 +1,5 @@
 survey_type: acme_lugar_para_trabajar
-version: 1
+version: 2
 description: >
   Employee work-climate survey. Employees rate how likely they are to recommend
   the company as a place to work (NPS 0-10) and leave an optional comment.
@@ -8,6 +8,7 @@ language: Mexican Spanish (informal; may include slang, typos, abbreviations, no
 # Survey-specific instructions, added to the general system prompt.
 instructions:
   - Classify the main complaint or area of improvement the employee describes.
+  - Classify the problem the employee actually describes, not its likely cause. For example, "casi nunca salgo a tiempo" is BALANCE_VIDA_TRABAJO even if the long hours might come from           workload; use CARGA_DE_TRABAJO only when the comment talks about the volume of work, staffing or deadlines.
   - Disregard praise and positive remarks; use them only as context.
     For example, "mi jefe es buena onda pero el sueldo no alcanza" is COMPENSACION.
   - Watch for negation and sarcasm. "El ambiente no es bueno" is a complaint
@@ -29,20 +30,28 @@ categories:
   - code: BALANCE_VIDA_TRABAJO
     name: Work-life balance
     definition: The boundary between work and personal life.
-    includes: Long hours, messages outside working hours, remote-work policy, flexibility, vacations.
-    excludes: The amount of work assigned to the team (use CARGA_DE_TRABAJO).
+    includes: >
+        Long hours, not leaving on itme, messages outside working hours, remote-work policy, flexibility, vacations.
+    excludes: >
+        Complaints about the amount of work or staffing itself (use CARGA_DE_TRABAJO).
     examples:
       - "me piden conectarme aunque este de vacaciones"
       - "deberian regresar el esquema hibrido, ir diario a la oficina desgasta mucho"
+      - "diario me quedo hasta las 9 y no veo a mi familia"
  
   - code: LIDERAZGO
     name: Leadership and direct management
-    definition: Behavior of the employee's manager or leaders toward people and teams.
-    includes: Feedback, recognition, favoritism, micromanagement, trust, how leaders treat the team.
-    excludes: Company-wide announcements or strategy communication (use COMUNICACION_INTERNA).
+    definition: >
+        Behavior of the employee's manager or leaders toward people and teams, including how they set direction for the team.
+    includes: >
+        Feedback, recognition, favoritism, micromanagement, trust, how leaders treat the team, inconsistent direction or constantly changing priorities set by leaders, not listening to the          team or ignoring its input
+    excludes: >
+        Company-wide announcements or how information is distributed across the organization (use COMUNICACION_INTERNA).
     examples:
       - "mi coordinador solo aparece para regañar"
       - "nunca sabes si estas haciendo bien tu trabajo porque nadie te lo dice"
+      - "la gerente cambia de opinion a cada rato y nunca terminamos nada"
+      - "les decimos lo que no funciona y ni caso hacen"
  
   - code: CRECIMIENTO_PROFESIONAL
     name: Career growth and development
@@ -56,8 +65,10 @@ categories:
   - code: CARGA_DE_TRABAJO
     name: Workload and staffing
     definition: The volume of work relative to the people and time available.
-    includes: Understaffing, unrealistic deadlines, too many parallel projects, peak periods.
-    excludes: Being contacted outside working hours (use BALANCE_VIDA_TRABAJO).
+    includes: >
+        Understaffing, unrealistic deadlines, too many parallel projects, peak periods, when the comment explicitly talks about the amount of work.
+    excludes: >
+        Long hours or not leaving on time when the comment doesn't mention the volume of work (use BALANCE_VIDA_TRABAJO); being contacted outside working hours (use BALANCE_VIDA_TRABAJO).
     examples:
       - "somos dos personas haciendo lo que antes hacian cinco"
       - "todo es urgente y todo es para ayer"
@@ -82,9 +93,12 @@ categories:
  
   - code: COMUNICACION_INTERNA
     name: Internal communication
-    definition: How the organization shares information, strategy and changes.
-    includes: Unclear goals, unannounced changes, rumors, contradictory messages between areas.
-    excludes: Lack of feedback from a direct manager (use LIDERAZGO).
+    definition: >
+        How the organization shares information, strategy and changes: channels, timing and clarity of company or area-level messages.
+    includes: >
+        Unclear goals, unannounced changes, rumors, contradictory messages between areas, information that doesn't reach people.
+    excludes: >
+        Lack of feedback from a direct manager, leaders who change priorities or don't listen to the team (use LIDERAZGO). If the complaint is about a leader's decisions or behavior, it is          LIDERAZGO even if it involves information.
     examples:
       - "anunciaron el cambio de oficinas un dia antes"
       - "no sabemos hacia donde va el area ni cuales son las metas"
